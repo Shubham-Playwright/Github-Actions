@@ -1,6 +1,6 @@
 name: second workflow
 on: 
-    push:
+  #  push:    // We have commented this using # so that we can trigger this workflow manually using workflow_dispatch
     workflow_dispatch:
 jobs: 
   hello-job: 
