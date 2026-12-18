@@ -1,0 +1,49 @@
+
+name: dependent-workflow
+
+on:
+  workflow_run:
+    workflows: [Third Workflow]
+    types:
+      - completed
+
+jobs:
+  validate-html:
+
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v4
+
+      - name: Validate HTML file
+        run: test -f index.html
+
+  validate-js:
+
+    if: ${{github.event.workflow_run.conclusion == 'success'  }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v4
+
+      - name: Check JS file exists
+        run: test -f script.js
+
+      - name: Validate JS syntax
+        run: node --check script.js
+
+  validate-code:
+    needs: [validate-html, validate-js]
+
+    if: ${{github.event.workflow_run.conclusion == 'success'  }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v4
+
+      - name: Validate JS code
+        run: node --check script.js
+
+      - name: Validate HTML code
+        run: npx htmlhint index.html

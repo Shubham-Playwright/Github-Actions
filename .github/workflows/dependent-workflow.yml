@@ -9,6 +9,8 @@ on:
 
 jobs:
   validate-html:
+
+  
     runs-on: ubuntu-latest
     steps:
       - name: Get repository code
