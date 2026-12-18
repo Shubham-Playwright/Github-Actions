@@ -3,7 +3,7 @@ name: dependent-workflow
 
 on:
   workflow_run:
-    workflows: [first-workflow]
+    workflows: [First Workflow]
     types:
       - completed
 
